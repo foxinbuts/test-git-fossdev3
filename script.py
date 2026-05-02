@@ -1,12 +1,13 @@
-# Merged from upstream/master, resolved conflict in subst
+# Added function in script.py
 
-def calculate(a, b):
-    return a + b
+def calculate_tax(amount, rate):
+    """Calculate tax based on amount and rate"""
+    return amount * rate / 100
 
 def main():
     print("Script running...")
-    result = calculate(10, 20)
-    print(f"Result: {result}")
+    tax = calculate_tax(1000, 20)
+    print(f"Tax: {tax}")
 
 if __name__ == "__main__":
     main()

@@ -1,2 +1,6 @@
+# Added new branch testing, sorry..
 __pycache__/
+*.pyc
+_pycache_/
 .env
+venv/

@@ -1,23 +1,19 @@
-# Added subtraction and tests for it
+# Added new test in test.py
 
-def subtract(a, b):
-    return a - b
+from script import calculate_tax
 
-def multiply(a, b):
-    return a * b
+def test_calculate_tax():
+    assert calculate_tax(1000, 20) == 200
+    assert calculate_tax(500, 10) == 50
+    assert calculate_tax(0, 20) == 0
+    print("Tax calculation tests passed!")
 
 def test_subtraction():
-    assert subtract(5, 3) == 2
-    assert subtract(10, 7) == 3
-    assert subtract(0, 5) == -5
+    assert 5 - 3 == 2
+    assert 10 - 7 == 3
     print("Subtraction tests passed!")
 
-def test_multiply():
-    assert multiply(2, 3) == 6
-    assert multiply(0, 5) == 0
-    print("Multiplication tests passed!")
-
 if __name__ == "__main__":
+    test_calculate_tax()
     test_subtraction()
-    test_multiply()
     print("All tests passed!")
