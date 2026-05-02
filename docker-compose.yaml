@@ -1,4 +1,25 @@
 version: '3.8'
+
 services:
-  app:
-    build: .
+  order-service:
+    build: ./order_service
+    ports:
+      - "8001:8001"
+    networks:
+      - app-network
+
+  product-service:
+    build: ./product_service
+    ports:
+      - "8002:8002"
+    networks:
+      - app-network
+
+  redis:
+    image: redis:alpine
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

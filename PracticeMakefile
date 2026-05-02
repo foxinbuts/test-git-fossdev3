@@ -1,1 +1,9 @@
 # Initial commit for docs-domain practice. Added domain
+
+.PHONY: domain docs
+
+domain:
+	@echo "Building domain layer..."
+
+docs:
+	sphinx-build -b html docs/source docs/build
