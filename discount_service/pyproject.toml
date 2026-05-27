@@ -1,0 +1,17 @@
+[tool.poetry]
+name = "fossdev-discount-service-fox"
+version = "0.1.0"
+description = "Discount Service for FOSSDEV project"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+packages = [{include = "discount_service"}]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "^0.115.0"
+uvicorn = "^0.30.0"
+redis = "^5.0.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

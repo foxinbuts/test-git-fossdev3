@@ -1,0 +1,17 @@
+[tool.poetry]
+name = "fossdev-order-service-fox"
+version = "0.1.0"
+description = "Order Service coordinating service integrations"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+packages = [{include = "order_service"}]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "^0.115.0"
+uvicorn = "^0.30.0"
+httpx = "^0.27.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
