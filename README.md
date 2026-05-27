@@ -19,6 +19,43 @@
 4. **Redis (Инфраструктурный слой):**
    * Готовый контейнер базы данных (In-Memory Key-Value), используемый сервисом скидок для хранения активных промокодов.
 
+### Диаграмма последовательности создания заказа (Sequence Diagram)
+
+Ниже представлена схема взаимодействия сервисов в ключевом сценарии оформления заказа. Диаграмма написана в формате Mermaid и может быть отредактирована непосредственно в репозитории.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as Клиент / API-Запрос
+    participant OS as Order Service (Порт 8002)
+    participant PS as Product Service (Порт 8000)
+    participant DS as Discount Service (Порт 8000)
+    participant R as Redis (Порт 6379)
+
+    User->>OS: POST /orders {product_id, quantity, promo_code}
+    activate OS
+    OS->>PS: GET /products/{product_id}
+    activate PS
+    PS-->>OS: Возврат цены за единицу товара (например, 19.99)
+    deactivate PS
+
+    OS->>DS: POST /discounts/calculate {product_id, quantity, price, promo_code}
+    activate DS
+    alt Промокод передан пользователем
+        DS->>R: GET promo:{promo_code}
+        activate R
+        R-->>DS: Возврат процента скидки (например, 10%)
+        deactivate R
+    else Промокода нет, проверка оптовой закупки
+        Note over DS: Если quantity >= 5, скидка 15%
+    end
+    DS-->>OS: Возврат примененного процента и причины
+    deactivate DS
+
+    Note over OS: Калькуляция стоимости: original_sum, discount_amount, final_sum
+    OS-->>User: Возврат структуры OrderResponse JSON
+    deactivate OS
+```
 ---
 
 ## 2. Логика расчета скидок и структура ответа
