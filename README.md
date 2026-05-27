@@ -30,7 +30,9 @@ pyproject.toml и poetry.lock.
   - <br>Название пакета:</br> `fossdev-product-service-fox`
   - <br>Ссылка на проект в `TestPyPI:</br> https://test.pypi.org/project/fossdev-product-service-fox/`
   - Пакет может быть установлен стандартным менеджером пакетов:
-    ```pip install --index-url https://test.pypi.org/simple/ fossdev-product-service-fox```
+    ```bash
+    pip install --index-url https://test.pypi.org/simple/ fossdev-product-service-fox
+    ```
 
 ### 3. Автоматизация разработки через Makefile
 
@@ -56,7 +58,9 @@ pyproject.toml и poetry.lock.
     PRODUCT_SERVICE_URL указывает на `http://127.0.0.1:8001`.
   - Если запуск требуется произвести на другом порту, достаточно передать
     переменную при вызове:
-    ```PRODUCT_PORT=8005 make run-product```
+    ```bash
+    PRODUCT_PORT=8005 make run-product
+    ```
     В этом случае `PRODUCT_SERVICE_URL` автоматически перестроится на порт `8005`, и
     любой зависимый сервис (например, `order_service`) сможет динамически
     обнаружить запущенный инстанс.
@@ -64,10 +68,18 @@ pyproject.toml и poetry.lock.
 ### Как проверить и запустить решение
 
 1.  Клонирование и настройка окружения:
-    ```make install```
+    ```bash
+    make install
+    ```
 2.  Проверка качества кода:
-    ```make lint```
+    ```bash
+    make lint
+    ```
 3.  Локальный запуск сервиса продуктов:
-    ```make run-product```
+    ```bash
+    make run-product
+    ```
 4.  Сборка и публикация пакета:
-    ```make publish```
+    ```bash
+    make publish
+    ```
