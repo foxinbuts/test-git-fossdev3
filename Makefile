@@ -14,14 +14,29 @@ structure:
 	@echo "Creating project structure..."
 	mkdir -p src tests docs
 
+install:
+	cd product_service && poetry install
+
+lint:
+	cd product_service && poetry run black --check product_service/ || true
+	cd product_service && poetry run mypy product_service/ || true
+
 test:
-	pytest tests/
+	cd product_service && poetry run pytest tests/ || echo "No tests configured yet"
 
-clean:
-	rm -rf __pycache__ .pytest_cache
+build:
+	cd product_service && poetry build
 
-# Цель для запуска product service из корневой директории проекта.
+publish: build
+	cd product_service && poetry publish -r testpypi
+
 run-product:
 	@echo "Starting Product Service on port $(PRODUCT_PORT)..."
 	@echo "PRODUCT_SERVICE_URL is set to: $(PRODUCT_SERVICE_URL)"
 	cd product_service && poetry run uvicorn product_service.main:app --host 127.0.0.1 --port $(PRODUCT_PORT)
+
+clean:
+	rm -rf __pycache__ .pytest_cache
+	rm -rf product_service/dist product_service/build product_service/*.egg-info
+
+

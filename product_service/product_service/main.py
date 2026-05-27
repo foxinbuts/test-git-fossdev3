@@ -9,14 +9,17 @@ PRODUCTS = {
     2: {"id": 2, "name": "Jeans", "price": 49.99},
 }
 
+
 @app.get("/")
 def read_root():
     return {"status": "ok", "service": "product-service"}
+
 
 @app.get("/health")
 def health_check():
     # Эндпоинт для проверки статуса сервиса
     return {"status": "healthy"}
+
 
 @app.get("/products/{product_id}")
 def get_product(product_id: int):

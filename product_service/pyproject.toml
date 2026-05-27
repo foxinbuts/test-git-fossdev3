@@ -1,15 +1,25 @@
 [tool.poetry]
-name = "product-service"
-version = "0.1.0"
-description = ""
+name = "fossdev-product-service-fox"
+version = "0.1.1"
+description = "Product Service microservice for FOSSDEV assignment"
 authors = ["foxinbandage <akmammedowjuma@gmail.com>"]
 readme = "README.md"
 
+repository = "https://github.com/foxinbuts/test-git-fossdev3"
+
+packages = [
+	{include = "product_service"}
+]
+
 [tool.poetry.dependencies]
 python = "^3.12"
-fastapi = "^0.136.3"
-uvicorn = "^0.48.0"
+fastapi = "^0.115.0"
+uvicorn = "^0.30.0"
 
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+black = "^24.0.0"
+mypy = "^1.8.0"
 
 [build-system]
 requires = ["poetry-core"]

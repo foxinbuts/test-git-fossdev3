@@ -1,6 +1,11 @@
-# Added new branch testing, sorry..
-__pycache__/
-*.pyc
-_pycache_/
-.env
+**/__pycache__/
+**/*.py[cod]
+_pycahce_/
+
+dist/
+build/
+*.egg-info/
+
+.venv/
 venv/
+env/
